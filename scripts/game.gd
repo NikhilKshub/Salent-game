@@ -2,6 +2,8 @@ extends Node2D
 
 var platform_scene = preload("res://scenes/platform.tscn")
 var ring_scene = preload("res://scenes/ring.tscn")
+var spring_scene = preload("res://scenes/spring.tscn")
+var spring_chance = 0.15
 var top_y = 680
 var last_x = 640
 var min_gap = 80
@@ -16,6 +18,7 @@ var base_speed = 50
 var speed_factor = 1.0
 var height_speed = 0.004
 var max_lead = 700
+var spring_noise = 35
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D
@@ -24,10 +27,12 @@ var max_lead = 700
 @onready var debug_label = $ui/debug_label
 
 func add_platform(x, y):
-	var new_platform = platform_scene.instantiate()
+	var platform_to_add = platform_scene
+	if randf() < spring_chance:
+		platform_to_add = spring_scene
+	var new_platform = platform_to_add.instantiate()
 	new_platform.position = Vector2(x, y)
 	add_child(new_platform)
-	
 	
 func make_platform():
 	var new_y = top_y - randf_range(min_gap, max_gap)
@@ -46,6 +51,8 @@ func make_platform():
 func make_ring():
 	var new_ring = ring_scene.instantiate()
 	new_ring.position = player.position
+	if player.on_spring:
+		new_ring.full_size = 1.8
 	add_child(new_ring)
 	
 func _process(delta):
@@ -77,4 +84,7 @@ func on_caught():
 	get_tree().call_deferred("reload_current_scene")
 	
 func add_noise():
-	noise = min(noise + noise_gain, 100)
+	if player.on_spring:
+		noise = min(noise + spring_noise, 100)
+	else:
+		noise = min(noise + noise_gain, 100)

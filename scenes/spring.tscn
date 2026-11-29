@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://1uohbxky2fgl"]
+
+[ext_resource type="Script" uid="uid://cox0mf7uwu8hb" path="res://scripts/platform.gd" id="1_6vrsj"]
+[ext_resource type="Texture2D" uid="uid://bvqjw1b01qudn" path="res://icon.svg" id="2_f6w1c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2m21h"]
+size = Vector2(128, 16)
+
+[node name="platform" type="StaticBody2D" unique_id=2034601818 groups=["platforms", "springs"]]
+modulate = Color(1, 0.30980393, 0.6392157, 0)
+script = ExtResource("1_6vrsj")
+
+[node name="outline" type="Sprite2D" parent="." unique_id=1610000965]
+modulate = Color(1, 0.30980393, 0.6392157, 0.23529412)
+scale = Vector2(1, 0.125)
+texture = ExtResource("2_f6w1c")
+
+[node name="lit" type="Sprite2D" parent="." unique_id=296222264]
+modulate = Color(1, 0.30980393, 0.6392157, 0)
+scale = Vector2(1, 0.125)
+texture = ExtResource("2_f6w1c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=139242097]
+shape = SubResource("RectangleShape2D_2m21h")
+one_way_collision = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1082860784]
+rect = Rect2(-64, -8, 128, 16)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

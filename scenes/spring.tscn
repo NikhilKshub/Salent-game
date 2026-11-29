@@ -7,16 +7,10 @@
 size = Vector2(128, 16)
 
 [node name="platform" type="StaticBody2D" unique_id=2034601818 groups=["platforms", "springs"]]
-modulate = Color(1, 0.30980393, 0.6392157, 0)
 script = ExtResource("1_6vrsj")
 
-[node name="outline" type="Sprite2D" parent="." unique_id=1610000965]
-modulate = Color(1, 0.30980393, 0.6392157, 0.23529412)
-scale = Vector2(1, 0.125)
-texture = ExtResource("2_f6w1c")
-
-[node name="lit" type="Sprite2D" parent="." unique_id=296222264]
-modulate = Color(1, 0.30980393, 0.6392157, 0)
+[node name="picture" type="Sprite2D" parent="." unique_id=1610000965]
+modulate = Color(1, 0.30980393, 0.6392157, 1)
 scale = Vector2(1, 0.125)
 texture = ExtResource("2_f6w1c")
 

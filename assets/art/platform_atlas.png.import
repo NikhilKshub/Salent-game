@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnhgf8v03ukji"
-path="res://.godot/imported/echo_hop_platforms_animated_atlas.png-a3dc9c40ce18e739ec7de40fd81e0d01.ctex"
+path="res://.godot/imported/platform_atlas.png-039514f497631581dc17e35d3c3e9c68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/echo_hop_platforms_animated_atlas.png"
-dest_files=["res://.godot/imported/echo_hop_platforms_animated_atlas.png-a3dc9c40ce18e739ec7de40fd81e0d01.ctex"]
+source_file="res://assets/art/platform_atlas.png"
+dest_files=["res://.godot/imported/platform_atlas.png-039514f497631581dc17e35d3c3e9c68.ctex"]
 
 [params]
 

@@ -49,3 +49,6 @@ scale = Vector2(10, 1)
 [node name="debug_label" type="Label" parent="ui" unique_id=1572509033]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="darkness" type="CanvasModulate" parent="." unique_id=1444278082]
+color = Color(0.12156863, 0.10980392, 0.21960784, 1)

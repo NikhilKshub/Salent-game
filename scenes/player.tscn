@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bvqjw1b01qudn" path="res://icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b1doejnftnk76" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://cltc8um8kjsu8" path="res://assets/light_soft.tres" id="3_qhqgy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_srsb4"]
 radius = 30.0
@@ -15,3 +16,9 @@ texture = ExtResource("1_3vyb7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=373814079]
 shape = SubResource("CircleShape2D_srsb4")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1025756343]
+color = Color(1, 0.81960785, 0.4, 1)
+energy = 0.8
+texture = ExtResource("3_qhqgy")
+texture_scale = 0.55

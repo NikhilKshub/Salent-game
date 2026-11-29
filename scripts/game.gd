@@ -10,16 +10,18 @@ var max_step = 200
 var extra_chance = 0.5
 var scale_steps = [0, 2, 4, 7, 9]
 var noise = 0
-var noise_gain = 10
+var noise_gain = 6
 var noise_fade = 5
 var base_speed = 50
-var speed_factor = 1.3
+var speed_factor = 1.0
+var height_speed = 0.004
 var max_lead = 700
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D
 @onready var player = $player
 @onready var monster = $monster
+@onready var debug_label = $ui/debug_label
 
 func add_platform(x, y):
 	var new_platform = platform_scene.instantiate()
@@ -48,12 +50,13 @@ func make_ring():
 	
 func _process(delta):
 	noise = max(noise - noise_fade * delta, 0)
-	monster.speed = base_speed + noise * speed_factor
+	monster.speed = base_speed + (680 - camera.best_y) * height_speed + noise * speed_factor
 	monster.position.y = min(monster.position.y, camera.best_y + max_lead)
 	while top_y > camera.position.y - 600:
 		make_platform()
 	if Input.is_action_just_pressed("restart"):
 		get_tree().reload_current_scene()
+	debug_label.text = "noise: " + str(int(noise)) + " speed: " + str(int(monster.speed)) + " gap: " + str(int(monster.position.y - player.position.y))
 	
 func play_note():
 	var height = 680 - player.position.y
@@ -71,7 +74,7 @@ func _ready():
 	monster.caught.connect(on_caught)
 	
 func on_caught():
-	get_tree().reload_current_scene()
+	get_tree().call_deferred("reload_current_scene")
 	
 func add_noise():
 	noise = min(noise + noise_gain, 100)

@@ -43,3 +43,9 @@ bus = &"music"
 [node name="platform" parent="." unique_id=2034601818 instance=ExtResource("8_gee14")]
 position = Vector2(640, 688)
 scale = Vector2(10, 1)
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=1084832947]
+
+[node name="debug_label" type="Label" parent="ui" unique_id=1572509033]
+offset_right = 40.0
+offset_bottom = 23.0

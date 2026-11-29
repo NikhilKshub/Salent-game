@@ -1,23 +1,58 @@
 [gd_scene format=3 uid="uid://fgrh343tykxr"]
 
-[ext_resource type="Texture2D" uid="uid://bvqjw1b01qudn" path="res://icon.svg" id="1_ba0x2"]
 [ext_resource type="Script" uid="uid://cox0mf7uwu8hb" path="res://scripts/platform.gd" id="1_nlgqw"]
+[ext_resource type="Texture2D" uid="uid://cnhgf8v03ukji" path="res://assets/art/platform_atlas.png" id="2_507ja"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlgqw"]
+atlas = ExtResource("2_507ja")
+region = Rect2(0, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_507ja"]
+atlas = ExtResource("2_507ja")
+region = Rect2(256, 0, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1ckp"]
+atlas = ExtResource("2_507ja")
+region = Rect2(512, 0, 256, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_srsb4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlgqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_507ja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1ckp")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2m21h"]
-size = Vector2(128, 16)
+size = Vector2(272.22223, 38.888885)
 
 [node name="platform" type="StaticBody2D" unique_id=2034601818 groups=["platforms"]]
+scale = Vector2(0.6, 0.6)
 script = ExtResource("1_nlgqw")
 
-[node name="picture" type="Sprite2D" parent="." unique_id=1610000965]
-scale = Vector2(1, 0.125)
-texture = ExtResource("1_ba0x2")
+[node name="picture" type="AnimatedSprite2D" parent="." unique_id=712461075]
+position = Vector2(17.537043, -23.000004)
+scale = Vector2(1.2, 0.9)
+sprite_frames = SubResource("SpriteFrames_srsb4")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.5446489
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=139242097]
+position = Vector2(15.740743, 2.7777777)
 shape = SubResource("RectangleShape2D_2m21h")
 one_way_collision = true
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1082860784]
-rect = Rect2(-64, -8, 128, 16)
+rect = Rect2(-120.37037, -18.518518, 275.92593, 38.88889)
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

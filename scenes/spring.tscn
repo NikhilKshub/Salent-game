@@ -1,24 +1,84 @@
 [gd_scene format=3 uid="uid://1uohbxky2fgl"]
 
 [ext_resource type="Script" uid="uid://cox0mf7uwu8hb" path="res://scripts/platform.gd" id="1_6vrsj"]
-[ext_resource type="Texture2D" uid="uid://bvqjw1b01qudn" path="res://icon.svg" id="2_f6w1c"]
+[ext_resource type="Texture2D" uid="uid://cnhgf8v03ukji" path="res://assets/art/platform_atlas.png" id="2_6vrsj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6w1c"]
+atlas = ExtResource("2_6vrsj")
+region = Rect2(0, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iudvb"]
+atlas = ExtResource("2_6vrsj")
+region = Rect2(256, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l13eo"]
+atlas = ExtResource("2_6vrsj")
+region = Rect2(512, 128, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vrsj"]
+atlas = ExtResource("2_6vrsj")
+region = Rect2(0, 256, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrxyh"]
+atlas = ExtResource("2_6vrsj")
+region = Rect2(256, 256, 256, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7nqg"]
+atlas = ExtResource("2_6vrsj")
+region = Rect2(512, 256, 256, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_srsb4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f6w1c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iudvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l13eo")
+}],
+"loop": 1,
+"name": &"spring_idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vrsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrxyh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7nqg")
+}],
+"loop": 1,
+"name": &"spring_stretch",
+"speed": 6.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2m21h"]
-size = Vector2(128, 16)
+size = Vector2(126.66667, 38.333332)
 
 [node name="platform" type="StaticBody2D" unique_id=2034601818 groups=["platforms", "springs"]]
+scale = Vector2(1.2, 0.9)
 script = ExtResource("1_6vrsj")
 
-[node name="picture" type="Sprite2D" parent="." unique_id=1610000965]
+[node name="picture" type="AnimatedSprite2D" parent="." unique_id=1374920937]
 modulate = Color(1, 0.30980393, 0.6392157, 1)
-scale = Vector2(1, 0.125)
-texture = ExtResource("2_f6w1c")
+position = Vector2(0, -10)
+scale = Vector2(0.54, 0.54)
+sprite_frames = SubResource("SpriteFrames_srsb4")
+animation = &"spring_idle"
+autoplay = "spring_idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=139242097]
+position = Vector2(2.1060307e-06, -2.4999995)
 shape = SubResource("RectangleShape2D_2m21h")
 one_way_collision = true
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1082860784]
-rect = Rect2(-64, -8, 128, 16)
+rect = Rect2(-64, -21.666666, 127.33333, 38.333332)
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

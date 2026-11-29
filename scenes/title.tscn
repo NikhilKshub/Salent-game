@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://p4oeu406xx6p"]
+
+[ext_resource type="Texture2D" uid="uid://bvqjw1b01qudn" path="res://icon.svg" id="1_wosw1"]
+[ext_resource type="Texture2D" uid="uid://cltc8um8kjsu8" path="res://assets/light_soft.tres" id="2_p6dhs"]
+[ext_resource type="FontFile" uid="uid://xv1e22ucvjna" path="res://assets/fonts/londrina_solid_black.ttf" id="3_p6dhs"]
+[ext_resource type="PackedScene" uid="uid://cobu3gbfx7wd1" path="res://scenes/title_button.tscn" id="4_pyl7j"]
+
+[node name="title" type="Node2D" unique_id=1056796055]
+
+[node name="darkness" type="CanvasModulate" parent="." unique_id=361866518]
+color = Color(0.09411765, 0.08627451, 0.1882353, 1)
+
+[node name="backdrop" type="ColorRect" parent="." unique_id=370636100]
+z_index = -10
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.5411765, 0.5254902, 0.6901961, 1)
+
+[node name="hedgehog" type="Sprite2D" parent="." unique_id=2010835133]
+position = Vector2(640, 380)
+texture = ExtResource("1_wosw1")
+
+[node name="lantern" type="PointLight2D" parent="hedgehog" unique_id=1602701666]
+color = Color(1, 0.81960785, 0.4, 1)
+texture = ExtResource("2_p6dhs")
+texture_scale = 0.8
+
+[node name="title_label" type="Label" parent="." unique_id=597888794]
+offset_right = 1280.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(0.84705883, 0.83137256, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 150
+text = "CAVE GAME"
+horizontal_alignment = 1
+
+[node name="subtitle" type="Label" parent="." unique_id=324110809]
+offset_top = 200.0
+offset_right = 1280.0
+offset_bottom = 270.0
+theme_override_colors/font_color = Color(0.84705883, 0.83137256, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 56
+text = "Bounce Back"
+horizontal_alignment = 1
+
+[node name="play_button" parent="." unique_id=1906787449 instance=ExtResource("4_pyl7j")]
+offset_left = 490.0
+offset_top = 520.0
+offset_right = 790.0
+offset_bottom = 620.0
+text = "Play"
+
+[node name="mute_button" parent="." unique_id=1323845371 instance=ExtResource("4_pyl7j")]
+offset_left = 490.0
+offset_top = 620.0
+offset_right = 790.0
+offset_bottom = 720.0
+text = "Sound: on"

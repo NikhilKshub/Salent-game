@@ -3,7 +3,7 @@ extends Camera2D
 @export var player: Node2D
 var best_y = 360
 var fall_zone = 300
-var max_drop = 250
+var max_drop = 800
 
 func _process(_delta):
 	if player.position.y < position.y:

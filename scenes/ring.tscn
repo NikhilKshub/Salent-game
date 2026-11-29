@@ -19,6 +19,6 @@ shape = SubResource("CircleShape2D_srsb4")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2144151709]
 color = Color(0.37254903, 0.9529412, 1, 1)
-energy = 1.2
+energy = 2.0
 texture = ExtResource("3_d05vm")
 texture_scale = 1.17

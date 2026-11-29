@@ -20,6 +20,14 @@ position = Vector2(640, 360)
 script = ExtResource("3_lnu2h")
 player = NodePath("../player")
 
+[node name="backdrop" type="ColorRect" parent="Camera2D" unique_id=621417833]
+z_index = -10
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.5411765, 0.5254902, 0.6901961, 1)
+
 [node name="note_player" type="AudioStreamPlayer" parent="." unique_id=2108419754]
 stream = ExtResource("4_lbhrr")
 volume_db = -6.0
@@ -51,4 +59,4 @@ offset_right = 40.0
 offset_bottom = 23.0
 
 [node name="darkness" type="CanvasModulate" parent="." unique_id=1444278082]
-color = Color(0.12156863, 0.10980392, 0.21960784, 1)
+color = Color(0.05490196, 0.047058824, 0.1254902, 1)

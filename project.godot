@@ -53,4 +53,4 @@ restart={
 
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.012788187, 0.057583466, 0.16304404, 1)
+environment/defaults/default_clear_color=Color(0.019607844, 0.015686275, 0.047058824, 1)

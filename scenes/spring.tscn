@@ -53,7 +53,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l7nqg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"spring_stretch",
 "speed": 6.0
 }]
@@ -70,7 +70,7 @@ modulate = Color(1, 0.30980393, 0.6392157, 1)
 position = Vector2(0, -10)
 scale = Vector2(0.54, 0.54)
 sprite_frames = SubResource("SpriteFrames_srsb4")
-animation = &"spring_idle"
+animation = &"spring_stretch"
 autoplay = "spring_idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=139242097]

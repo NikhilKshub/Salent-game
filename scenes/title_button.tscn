@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cobu3gbfx7wd1"]
+
+[ext_resource type="FontFile" uid="uid://xv1e22ucvjna" path="res://assets/fonts/londrina_solid_black.ttf" id="1_mu2fq"]
+
+[node name="title_button" type="Button" unique_id=1906787449]
+custom_minimum_size = Vector2(300, 100)
+offset_right = 8.0
+offset_bottom = 8.0
+pivot_offset = Vector2(150, 50)
+focus_mode = 0
+theme_override_colors/font_color = Color(0.84705883, 0.83137256, 0.9411765, 1)
+theme_override_colors/font_pressed_color = Color(0.84705883, 0.83137256, 0.9411765, 1)
+theme_override_colors/font_hover_color = Color(0.84705883, 0.83137256, 0.9411765, 1)
+theme_override_fonts/font = ExtResource("1_mu2fq")
+theme_override_font_sizes/font_size = 72
+flat = true

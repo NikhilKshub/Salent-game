@@ -9,6 +9,12 @@ var max_gap = 170
 var max_step = 200
 var extra_chance = 0.5
 var scale_steps = [0, 2, 4, 7, 9]
+var noise = 0
+var noise_gain = 10
+var noise_fade = 5
+var base_speed = 50
+var speed_factor = 1.3
+var max_lead = 700
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D
@@ -58,9 +64,11 @@ func play_note():
 func _ready():
 	player.landed.connect(make_ring)
 	player.landed.connect(play_note)
-	monster.caught.connection(on_caught)
+	player.landed.connect(add_noise)
+	monster.caught.connect(on_caught)
 	
 func on_caught():
 	get_tree().reload_current_scene()
 	
-	
+func add_noise():
+	noise = min(noise + noise_gain, 100)

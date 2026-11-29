@@ -15,10 +15,6 @@ var scale_steps = [0, 2, 4, 7, 9]
 @onready var player = $player
 @onready var monster = $monster
 
-var hearts = 3
-var safe = false
-
-
 func add_platform(x, y):
 	var new_platform = platform_scene.instantiate()
 	new_platform.position = Vector2(x, y)
@@ -62,24 +58,9 @@ func play_note():
 func _ready():
 	player.landed.connect(make_ring)
 	player.landed.connect(play_note)
-	monster.caught.connect(on_caught)
-	
+	monster.caught.connection(on_caught)
 	
 func on_caught():
-	if safe:
-		return 
-	hearts -=1
-	print("hearts", hearts)
-	if hearts <= 0:
-		get_tree().reload_current_scene()
-		return
-	player.rescue_bounce()
-	monster.position.y += 400
-	safe = true
-	get_tree().create_timer(2.0).timeout.connect(end_safe)
-	
-func end_safe():
-	safe = false
-
+	get_tree().reload_current_scene()
 	
 	

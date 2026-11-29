@@ -15,5 +15,3 @@ func _physics_process(delta):
 		landed.emit()
 		velocity.y = -bounce_speed
 		
-func rescue_bounce():
-	velocity.y = -spring_speed

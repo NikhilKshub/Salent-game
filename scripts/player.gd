@@ -13,10 +13,11 @@ func _physics_process(delta):
 	move_and_slide()
 	position.x = wrapf(position.x, 0, 1280)
 	if is_on_floor():
-		on_spring = get_last_slide_collision().get_collider().is_in_group("springs")
+		var landed_platform = get_last_slide_collision().get_collider()
+		on_spring = landed_platform.is_in_group("springs")
 		landed.emit()
 		if on_spring:
+			landed_platform.get_node("picture").play("spring_stretch")
 			velocity.y = -spring_speed
 		else:
 			velocity.y = -bounce_speed
-		

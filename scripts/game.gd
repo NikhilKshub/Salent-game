@@ -51,6 +51,7 @@ func make_platform():
 func make_ring():
 	var new_ring = ring_scene.instantiate()
 	new_ring.position = player.position
+	new_ring.full_size = 1.25
 	if player.on_spring:
 		new_ring.full_size = 1.8
 	add_child(new_ring)

@@ -1,8 +1,30 @@
 [gd_scene format=3 uid="uid://cl1642aaa7e7g"]
 
-[ext_resource type="Texture2D" uid="uid://bvqjw1b01qudn" path="res://icon.svg" id="1_03kdj"]
 [ext_resource type="Script" uid="uid://de7trwegmm8bw" path="res://scripts/ring.gd" id="1_f7lrs"]
+[ext_resource type="Texture2D" uid="uid://n1rlvqbx4sb" path="res://assets/art/ring1.png" id="2_ro388"]
+[ext_resource type="Texture2D" uid="uid://unha6q8wchso" path="res://assets/art/ring2.png" id="3_25iib"]
 [ext_resource type="Texture2D" uid="uid://cltc8um8kjsu8" path="res://assets/light_soft.tres" id="3_d05vm"]
+[ext_resource type="Texture2D" uid="uid://dimt3udode3o4" path="res://assets/art/ring3.png" id="4_tqk64"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ro388"]
+light_mode = 1
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_srsb4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ro388")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_25iib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tqk64")
+}],
+"loop": 0,
+"name": &"wave",
+"speed": 6.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_srsb4"]
 radius = 220.0
@@ -10,9 +32,13 @@ radius = 220.0
 [node name="ring" type="Area2D" unique_id=1271859457]
 script = ExtResource("1_f7lrs")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1866883272]
-scale = Vector2(3.44, 3.44)
-texture = ExtResource("1_03kdj")
+[node name="picture" type="AnimatedSprite2D" parent="." unique_id=427402503]
+material = SubResource("CanvasItemMaterial_ro388")
+scale = Vector2(1.6, 1.6)
+sprite_frames = SubResource("SpriteFrames_srsb4")
+animation = &"wave"
+frame = 2
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944882140]
 shape = SubResource("CircleShape2D_srsb4")

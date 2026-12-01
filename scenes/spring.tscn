@@ -32,7 +32,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2m21h"]
-size = Vector2(126.66667, 38.333332)
+size = Vector2(128.33334, 43.333336)
 
 [node name="platform" type="StaticBody2D" unique_id=2034601818 groups=["platforms", "springs"]]
 scale = Vector2(1.2, 0.9)
@@ -44,14 +44,15 @@ position = Vector2(0, -10)
 scale = Vector2(0.27, 0.36)
 sprite_frames = SubResource("SpriteFrames_srsb4")
 animation = &"spring_idle"
+autoplay = "spring_idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=139242097]
-position = Vector2(2.1060307e-06, -2.4999995)
+position = Vector2(-0.83333, -5)
 shape = SubResource("RectangleShape2D_2m21h")
 one_way_collision = true
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1082860784]
-rect = Rect2(-64, -21.666666, 127.33333, 38.333332)
+rect = Rect2(-68.33333, -76.66667, 137.5, 147.7778)
 
 [connection signal="animation_finished" from="picture" to="." method="_on_picture_animation_finished"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

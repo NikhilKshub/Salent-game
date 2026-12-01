@@ -17,3 +17,4 @@ func _process(_delta):
 	position.y = min(position.y, best_y + max_drop)
 	
 	far.region_rect = Rect2(0, position.y * 0.25, 1280, 720)
+	walls.region_rect = Rect2(0, position.y * 1.0, 1280, 720)

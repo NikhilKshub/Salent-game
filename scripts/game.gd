@@ -36,15 +36,15 @@ func add_platform(x, y):
 	
 func make_platform():
 	var new_y = top_y - randf_range(min_gap, max_gap)
-	var left_limit = max(64, last_x - max_step)
-	var right_limit = min(1216, last_x + max_step)
+	var left_limit = max(200, last_x - max_step)
+	var right_limit = min(1080, last_x + max_step)
 	var new_x = randf_range(left_limit, right_limit)
 	add_platform(new_x, new_y)
 	top_y = new_y
 	last_x = new_x
 	
 	if randf() < extra_chance:
-		var extra_x = randf_range(64, 1216)
+		var extra_x = randf_range(200, 1080)
 		if abs(extra_x - new_x) > 250:
 			add_platform(extra_x, new_y)
 	

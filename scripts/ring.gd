@@ -7,7 +7,7 @@ var full_size = 1.0
 func _ready():
 	scale = Vector2(0.05, 0.05)
 	picture.play("wave")
-	picture.modulate.a = 0.28
+	picture.modulate.a = 0.3
 	var grow_tween = create_tween()
 	grow_tween.tween_property(self, "scale", Vector2.ONE * full_size, 0.5)
 	var fade_tween = create_tween()

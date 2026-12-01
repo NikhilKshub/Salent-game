@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cltc8um8kjsu8" path="res://assets/light_soft.tres" id="2_p6dhs"]
 [ext_resource type="FontFile" uid="uid://xv1e22ucvjna" path="res://assets/fonts/londrina_solid_black.ttf" id="3_p6dhs"]
 [ext_resource type="PackedScene" uid="uid://cobu3gbfx7wd1" path="res://scenes/title_button.tscn" id="4_pyl7j"]
-[ext_resource type="AudioStream" uid="uid://dxo8f01obtdnw" path="res://assets/sound/note.wav" id="6_4rr2b"]
+[ext_resource type="AudioStream" uid="uid://c5j1axtootgsp" path="res://assets/sound/button_click.mp3" id="6_4rr2b"]
 
 [node name="title" type="Node2D" unique_id=1056796055]
 script = ExtResource("1_b3w7a")
@@ -69,5 +69,4 @@ texture_scale = 0.85
 
 [node name="click_player" type="AudioStreamPlayer" parent="." unique_id=2035027138]
 stream = ExtResource("6_4rr2b")
-volume_db = -6.0
-bus = &"notes"
+volume_db = 3.0

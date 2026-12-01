@@ -7,9 +7,9 @@
 [ext_resource type="AudioStream" uid="uid://dxo8f01obtdnw" path="res://assets/sound/note.wav" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://baqjy0l6pk7xp" path="res://scenes/monster.tscn" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://uqw2qq6m5cn5" path="res://assets/art/bg_walls.png" id="5_vtaks"]
-[ext_resource type="AudioStream" uid="uid://bt2per2hf8ua0" path="res://assets/sound/music_hum.wav" id="6_u5sy4"]
-[ext_resource type="AudioStream" uid="uid://i2y82usj54lk" path="res://assets/sound/music_pad.wav" id="7_gee14"]
+[ext_resource type="AudioStream" uid="uid://cnmu6yt8qibet" path="res://assets/sound/backgroundmusic.mp3" id="8_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://fgrh343tykxr" path="res://scenes/platform.tscn" id="8_gee14"]
+[ext_resource type="AudioStream" uid="uid://bt8lsx5jgn8lb" path="res://assets/sound/boing_spring.mp3" id="10_vtaks"]
 
 [node name="game" type="Node2D" unique_id=382396379]
 script = ExtResource("1_lnu2h")
@@ -50,21 +50,16 @@ region_rect = Rect2(0, 0, 1280, 720)
 
 [node name="note_player" type="AudioStreamPlayer" parent="." unique_id=2108419754]
 stream = ExtResource("4_lbhrr")
-volume_db = -6.0
+volume_db = -4.0
 max_polyphony = 4
 bus = &"notes"
 
 [node name="monster" parent="." unique_id=347382647 instance=ExtResource("5_iywne")]
 position = Vector2(0, 800)
 
-[node name="hum_player" type="AudioStreamPlayer" parent="." unique_id=71704533]
-stream = ExtResource("6_u5sy4")
-volume_db = 15.0
-autoplay = true
-bus = &"music"
-
-[node name="pad_player" type="AudioStreamPlayer" parent="." unique_id=863016480]
-stream = ExtResource("7_gee14")
+[node name="music_player" type="AudioStreamPlayer" parent="." unique_id=71704533]
+stream = ExtResource("8_0tnpc")
+volume_db = 0.7
 autoplay = true
 bus = &"music"
 
@@ -80,3 +75,7 @@ offset_bottom = 23.0
 
 [node name="darkness" type="CanvasModulate" parent="." unique_id=1444278082]
 color = Color(0.05490196, 0.047058824, 0.1254902, 1)
+
+[node name="spring_player" type="AudioStreamPlayer" parent="." unique_id=409724463]
+stream = ExtResource("10_vtaks")
+volume_db = 4.0

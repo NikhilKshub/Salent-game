@@ -22,7 +22,6 @@ func button_exit():
 	cursor_light.energy = 1.2
 	
 func click_sound():
-	click_player.pitch_scale = 1.5
 	click_player.play()
 
 func start_game():

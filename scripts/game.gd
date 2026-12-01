@@ -25,6 +25,7 @@ var spring_noise = 35
 @onready var player = $player
 @onready var monster = $monster
 @onready var debug_label = $ui/debug_label
+@onready var spring_player = $spring_player
 
 func add_platform(x, y):
 	var platform_to_add = platform_scene
@@ -74,12 +75,17 @@ func play_note():
 	var semitones = scale_steps[degree] + 12 * octave
 	note_player.pitch_scale = pow(2, semitones / 12.0)
 	note_player.play()
+	
+func play_spring():
+	if player.on_spring:
+		spring_player.play()
 
 func _ready():
 	player.landed.connect(make_ring)
 	player.landed.connect(play_note)
 	player.landed.connect(add_noise)
 	monster.caught.connect(on_caught)
+	player.landed.connect(play_spring)
 	
 func on_caught():
 	get_tree().call_deferred("reload_current_scene")

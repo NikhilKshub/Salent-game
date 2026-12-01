@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnhgf8v03ukji"
-path="res://.godot/imported/platform_atlas.png-039514f497631581dc17e35d3c3e9c68.ctex"
+uid="uid://dh8htdh7kdaqx"
+path="res://.godot/imported/sprinnormplat.png-4b338cd7fbf08d09c73749b384def38f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/platform_atlas.png"
-dest_files=["res://.godot/imported/platform_atlas.png-039514f497631581dc17e35d3c3e9c68.ctex"]
+source_file="res://assets/art/sprinnormplat.png"
+dest_files=["res://.godot/imported/sprinnormplat.png-4b338cd7fbf08d09c73749b384def38f.ctex"]
 
 [params]
 

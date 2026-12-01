@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cl37yd3iwtr57" path="res://assets/art/bg_far.png" id="4_0tnpc"]
 [ext_resource type="AudioStream" uid="uid://dxo8f01obtdnw" path="res://assets/sound/note.wav" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://baqjy0l6pk7xp" path="res://scenes/monster.tscn" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://uqw2qq6m5cn5" path="res://assets/art/bg_walls.png" id="5_vtaks"]
 [ext_resource type="AudioStream" uid="uid://bt2per2hf8ua0" path="res://assets/sound/music_hum.wav" id="6_u5sy4"]
 [ext_resource type="AudioStream" uid="uid://i2y82usj54lk" path="res://assets/sound/music_pad.wav" id="7_gee14"]
 [ext_resource type="PackedScene" uid="uid://fgrh343tykxr" path="res://scenes/platform.tscn" id="8_gee14"]
@@ -34,6 +35,15 @@ z_index = -30
 texture_repeat = 3
 position = Vector2(-640, -360)
 texture = ExtResource("4_0tnpc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
+
+[node name="walls" type="Sprite2D" parent="Camera2D" unique_id=1646764826]
+z_index = -20
+texture_repeat = 3
+position = Vector2(-640, -360)
+texture = ExtResource("5_vtaks")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1280, 720)

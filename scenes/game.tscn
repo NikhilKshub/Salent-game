@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dvmbjnxeyu82n" path="res://scripts/game.gd" id="1_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://c8mydu7jhxmx4" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="Script" uid="uid://b3w7b7wstijq2" path="res://scripts/camera.gd" id="3_lnu2h"]
+[ext_resource type="Texture2D" uid="uid://cl37yd3iwtr57" path="res://assets/art/bg_far.png" id="4_0tnpc"]
 [ext_resource type="AudioStream" uid="uid://dxo8f01obtdnw" path="res://assets/sound/note.wav" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://baqjy0l6pk7xp" path="res://scenes/monster.tscn" id="5_iywne"]
 [ext_resource type="AudioStream" uid="uid://bt2per2hf8ua0" path="res://assets/sound/music_hum.wav" id="6_u5sy4"]
@@ -21,12 +22,21 @@ script = ExtResource("3_lnu2h")
 player = NodePath("../player")
 
 [node name="backdrop" type="ColorRect" parent="Camera2D" unique_id=621417833]
-z_index = -10
+z_index = -40
 offset_left = -640.0
 offset_top = -360.0
 offset_right = 640.0
 offset_bottom = 360.0
-color = Color(0.5411765, 0.5254902, 0.6901961, 1)
+color = Color(0.41960785, 0.40784314, 0.5882353, 1)
+
+[node name="far" type="Sprite2D" parent="Camera2D" unique_id=131824410]
+z_index = -30
+texture_repeat = 3
+position = Vector2(-640, -360)
+texture = ExtResource("4_0tnpc")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 720)
 
 [node name="note_player" type="AudioStreamPlayer" parent="." unique_id=2108419754]
 stream = ExtResource("4_lbhrr")

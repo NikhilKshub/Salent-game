@@ -1,61 +1,34 @@
 [gd_scene format=3 uid="uid://1uohbxky2fgl"]
 
 [ext_resource type="Script" uid="uid://cox0mf7uwu8hb" path="res://scripts/platform.gd" id="1_6vrsj"]
-[ext_resource type="Texture2D" uid="uid://cnhgf8v03ukji" path="res://assets/art/platform_atlas.png" id="2_6vrsj"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f6w1c"]
-atlas = ExtResource("2_6vrsj")
-region = Rect2(0, 128, 256, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iudvb"]
-atlas = ExtResource("2_6vrsj")
-region = Rect2(256, 128, 256, 128)
+[ext_resource type="Texture2D" uid="uid://dh8htdh7kdaqx" path="res://assets/art/sprinnormplat.png" id="2_f6w1c"]
+[ext_resource type="Texture2D" uid="uid://dwpk5k52y1v2u" path="res://assets/art/sprinelonplat.png" id="3_iudvb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l13eo"]
-atlas = ExtResource("2_6vrsj")
-region = Rect2(512, 128, 256, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6vrsj"]
-atlas = ExtResource("2_6vrsj")
-region = Rect2(0, 256, 256, 128)
+atlas = ExtResource("2_f6w1c")
+region = Rect2(0, 0, 620, 470)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yrxyh"]
-atlas = ExtResource("2_6vrsj")
-region = Rect2(256, 256, 256, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l7nqg"]
-atlas = ExtResource("2_6vrsj")
-region = Rect2(512, 256, 256, 128)
+atlas = ExtResource("3_iudvb")
+region = Rect2(0, 0, 620, 470)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_srsb4"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_f6w1c")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iudvb")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_l13eo")
 }],
 "loop": 1,
 "name": &"spring_idle",
-"speed": 6.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6vrsj")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_yrxyh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_l7nqg")
 }],
 "loop": 0,
 "name": &"spring_stretch",
-"speed": 6.0
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2m21h"]
@@ -68,10 +41,9 @@ script = ExtResource("1_6vrsj")
 [node name="picture" type="AnimatedSprite2D" parent="." unique_id=1374920937]
 modulate = Color(1, 0.30980393, 0.6392157, 1)
 position = Vector2(0, -10)
-scale = Vector2(0.54, 0.54)
+scale = Vector2(0.27, 0.36)
 sprite_frames = SubResource("SpriteFrames_srsb4")
-animation = &"spring_stretch"
-autoplay = "spring_idle"
+animation = &"spring_idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=139242097]
 position = Vector2(2.1060307e-06, -2.4999995)

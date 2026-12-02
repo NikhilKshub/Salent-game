@@ -31,6 +31,7 @@ var spring_speed_bonus = 0.0
 @onready var game_over = $game_over
 @onready var growl_player = $growl_player
 @onready var roar_player = $roar_player
+@onready var monster_eyes = $Camera2D/monster_eyes
 
 func add_platform(x, y):
 	var platform_to_add = platform_scene
@@ -94,6 +95,7 @@ func play_monster_cue():
 		spring_speed_bonus += 2
 	elif spring_jump_count == 5:
 		roar_player.play()
+		reveal_monster_eyes()
 		spring_speed_bonus += 6
 
 func _ready():
@@ -112,3 +114,15 @@ func add_noise():
 		noise = min(noise + spring_noise, 100)
 	else:
 		noise = min(noise + noise_gain, 100)
+		
+func reveal_monster_eyes():
+	monster_eyes.visible = true
+	monster_eyes.modulate.a = 0.0
+	monster_eyes.play("reveal")
+	var reveal_tween = create_tween()
+	reveal_tween.tween_property(monster_eyes, "modulate:a", 1.0, 0.5)
+	await get_tree().create_timer(4.0).timeout
+	var hide_tween = create_tween()
+	hide_tween.tween_property(monster_eyes, "modulate:a", 0.0, 1.0)
+	await hide_tween.finished
+	monster_eyes.visible = false

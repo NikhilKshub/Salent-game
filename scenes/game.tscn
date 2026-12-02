@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://dxo8f01obtdnw" path="res://assets/sound/note.wav" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://baqjy0l6pk7xp" path="res://scenes/monster.tscn" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://uqw2qq6m5cn5" path="res://assets/art/bg_walls.png" id="5_vtaks"]
+[ext_resource type="Texture2D" uid="uid://bfly7p76iq1oh" path="res://assets/art/monstereyeopen.png" id="7_rysoc"]
 [ext_resource type="AudioStream" uid="uid://cnmu6yt8qibet" path="res://assets/sound/backgroundmusic.mp3" id="8_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://fgrh343tykxr" path="res://scenes/platform.tscn" id="8_gee14"]
 [ext_resource type="AudioStream" uid="uid://bn3sa5shkef3l" path="res://assets/sound/boing-spring.mp3" id="10_vtaks"]
@@ -16,6 +17,20 @@
 [ext_resource type="PackedScene" uid="uid://cobu3gbfx7wd1" path="res://scenes/title_button.tscn" id="14_trtic"]
 [ext_resource type="AudioStream" uid="uid://cgm6r1lggww3j" path="res://assets/sound/1stgrowl.mp3" id="15_ca42v"]
 [ext_resource type="AudioStream" uid="uid://d4fe4lwg1xojx" path="res://assets/sound/roar.mp3" id="16_rysoc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_srsb4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_trtic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_rysoc")
+}],
+"loop": 0,
+"name": &"reveal",
+"speed": 3.0
+}]
 
 [node name="game" type="Node2D" unique_id=382396379]
 script = ExtResource("1_lnu2h")
@@ -53,6 +68,14 @@ texture = ExtResource("5_vtaks")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 1280, 720)
+
+[node name="monster_eyes" type="AnimatedSprite2D" parent="Camera2D" unique_id=253819920]
+visible = false
+z_index = -10
+position = Vector2(-1.0000153, -1.9999924)
+scale = Vector2(1.4200001, 1.1725)
+sprite_frames = SubResource("SpriteFrames_srsb4")
+animation = &"reveal"
 
 [node name="note_player" type="AudioStreamPlayer" parent="." unique_id=2108419754]
 stream = ExtResource("4_lbhrr")

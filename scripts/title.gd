@@ -34,5 +34,5 @@ func toggle_sound():
 	else:
 		mute_button.text = "Sound: on"
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	cursor_light.position = get_global_mouse_position()

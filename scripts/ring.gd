@@ -1,4 +1,4 @@
-extends Area2D
+extends Node2D
 
 var full_size = 1.0
 @onready var picture = $picture

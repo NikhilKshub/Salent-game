@@ -39,4 +39,5 @@ func _physics_process(delta):
 		picture.rotation += 8 * delta
 	else:
 		picture.rotation = 0
-	picture.flip_h = velocity.x < 0 
+	if velocity.x != 0:
+		picture.flip_h = velocity.x < 0 

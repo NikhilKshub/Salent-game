@@ -21,8 +21,7 @@ var max_lead = 700
 var spring_noise = 35
 var spring_jump_count = 0
 var spring_speed_bonus = 0.0
-var survival_time =5
-var game_finished = false
+var survival_time = 5
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D
@@ -69,12 +68,11 @@ func make_ring():
 	add_child(new_ring)
 	
 func _process(delta):
-	if not game_finished:
-		survival_time = max(survival_time - delta, 0.0)
-		survival_timer.text = str(int(ceil(survival_time)))
-		if survival_time <=0:
-			finish_run()
-			return
+	survival_time = max(survival_time - delta, 0.0)
+	survival_timer.text = str(int(ceil(survival_time)))
+	if survival_time <= 0:
+		finish_run()
+		return
 	noise = max(noise - noise_fade * delta, 0)
 	monster.speed = base_speed + (680 - camera.best_y) * height_speed + noise * speed_factor + spring_speed_bonus
 	monster.position.y = min(monster.position.y, camera.best_y + max_lead)
@@ -115,7 +113,6 @@ func _ready():
 	monster.caught.connect(on_caught)
 	player.landed.connect(play_spring)
 	player.landed.connect(play_monster_cue)
-	survival_timer.text = str(int(ceil(survival_time)))
 	win_menu_button.pressed.connect(Scenes.go_to_menu)
 	play_again_button.pressed.connect(Scenes.restart)
 	
@@ -141,6 +138,5 @@ func reveal_monster_eyes():
 	monster_eyes.visible = false
 
 func finish_run():
-	game_finished = true
 	game_win.visible = true
 	get_tree().paused = true

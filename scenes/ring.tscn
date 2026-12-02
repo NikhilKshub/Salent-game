@@ -26,10 +26,7 @@ animations = [{
 "speed": 6.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_srsb4"]
-radius = 220.0
-
-[node name="ring" type="Area2D" unique_id=1271859457]
+[node name="ring" type="Node2D" unique_id=1929780758]
 script = ExtResource("1_f7lrs")
 
 [node name="picture" type="AnimatedSprite2D" parent="." unique_id=427402503]
@@ -39,9 +36,6 @@ sprite_frames = SubResource("SpriteFrames_srsb4")
 animation = &"wave"
 frame = 2
 frame_progress = 1.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1944882140]
-shape = SubResource("CircleShape2D_srsb4")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=2144151709]
 color = Color(0.37254903, 0.9529412, 1, 1)

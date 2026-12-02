@@ -21,6 +21,8 @@ var max_lead = 700
 var spring_noise = 35
 var spring_jump_count = 0
 var spring_speed_bonus = 0.0
+var survival_time = 90.0
+var game_finished = false
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D
@@ -32,6 +34,9 @@ var spring_speed_bonus = 0.0
 @onready var growl_player = $growl_player
 @onready var roar_player = $roar_player
 @onready var monster_eyes = $Camera2D/monster_eyes
+@onready var survival_timer = $ui/survival_timer
+@onready var game_win = $game_win
+@onready var win_menu_button = $game_win/menu_button
 
 func add_platform(x, y):
 	var platform_to_add = platform_scene
@@ -64,6 +69,12 @@ func make_ring():
 	add_child(new_ring)
 	
 func _process(delta):
+	if not game_finished:
+		survival_time = max(survival_time - delta, 0.0)
+		survival_timer.text = str(int(ceil(survival_time)))
+		if survival_time <=0:
+			finish_run()
+			return
 	noise = max(noise - noise_fade * delta, 0)
 	monster.speed = base_speed + (680 - camera.best_y) * height_speed + noise * speed_factor + spring_speed_bonus
 	monster.position.y = min(monster.position.y, camera.best_y + max_lead)
@@ -105,6 +116,8 @@ func _ready():
 	monster.caught.connect(on_caught)
 	player.landed.connect(play_spring)
 	player.landed.connect(play_monster_cue)
+	survival_timer.text = "90"
+	win_menu_button.pressed.connect(game_over.go_to_menu)
 	
 func on_caught():
 	game_over.call_deferred("play")
@@ -126,3 +139,8 @@ func reveal_monster_eyes():
 	hide_tween.tween_property(monster_eyes, "modulate:a", 0.0, 1.0)
 	await hide_tween.finished
 	monster_eyes.visible = false
+
+func finish_run():
+	game_finished = true
+	game_win.visible = true
+	get_tree().paused = true

@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://fgrh343tykxr" path="res://scenes/platform.tscn" id="8_gee14"]
 [ext_resource type="AudioStream" uid="uid://bn3sa5shkef3l" path="res://assets/sound/boing-spring.mp3" id="10_vtaks"]
 [ext_resource type="Script" uid="uid://boflppkkg8knm" path="res://scripts/game_over.gd" id="11_kvuet"]
+[ext_resource type="FontFile" uid="uid://xv1e22ucvjna" path="res://assets/fonts/londrina_solid_black.ttf" id="12_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://j31s513kvs5w" path="res://assets/art/monsterclosed.png" id="12_trtic"]
 [ext_resource type="AudioStream" uid="uid://bt2per2hf8ua0" path="res://assets/sound/music_hum.wav" id="13_ir15t"]
 [ext_resource type="PackedScene" uid="uid://cobu3gbfx7wd1" path="res://scenes/title_button.tscn" id="14_trtic"]
@@ -102,6 +103,17 @@ scale = Vector2(10, 1)
 offset_right = 40.0
 offset_bottom = 23.0
 
+[node name="survival_timer" type="Label" parent="ui" unique_id=517611389]
+offset_left = 1110.0
+offset_top = 20.0
+offset_right = 1230.0
+offset_bottom = 85.0
+theme_override_colors/font_color = Color(0.9529412, 0.92156863, 0.8666667, 1)
+theme_override_fonts/font = ExtResource("12_ssvqc")
+theme_override_font_sizes/font_size = 56
+text = "90"
+horizontal_alignment = 1
+
 [node name="darkness" type="CanvasModulate" parent="." unique_id=1444278082]
 color = Color(0.05490196, 0.047058824, 0.1254902, 1)
 
@@ -156,3 +168,44 @@ stream = ExtResource("15_ca42v")
 [node name="roar_player" type="AudioStreamPlayer" parent="." unique_id=997694055]
 stream = ExtResource("16_rysoc")
 volume_db = -5.0
+
+[node name="game_win" type="CanvasLayer" parent="." unique_id=1038780122]
+process_mode = 3
+layer = 11
+visible = false
+
+[node name="menu_button" parent="game_win" unique_id=2144943124 instance=ExtResource("14_trtic")]
+offset_left = 490.0
+offset_top = 520.0
+offset_right = 790.0
+offset_bottom = 620.0
+text = "Menu"
+
+[node name="shade" type="ColorRect" parent="game_win" unique_id=1366351872]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.019607844, 0.015686275, 0.047058824, 0.9019608)
+
+[node name="win_label" type="Label" parent="game_win" unique_id=760328492]
+offset_left = 100.0
+offset_top = 190.0
+offset_right = 1180.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0.9529412, 0.92156863, 0.8666667, 1)
+theme_override_fonts/font = ExtResource("12_ssvqc")
+theme_override_font_sizes/font_size = 90
+text = "YOU SURVIVED.
+STAND PROUD."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="continue_label" type="Label" parent="game_win" unique_id=1825114058]
+offset_left = 100.0
+offset_top = 390.0
+offset_right = 1180.0
+offset_bottom = 460.0
+theme_override_colors/font_color = Color(0.7882353, 0.7529412, 0.9098039, 1)
+theme_override_fonts/font = ExtResource("12_ssvqc")
+theme_override_font_sizes/font_size = 52
+text = "TO BE CONTINUED..."
+horizontal_alignment = 1

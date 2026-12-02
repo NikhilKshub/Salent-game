@@ -21,7 +21,7 @@ var max_lead = 700
 var spring_noise = 35
 var spring_jump_count = 0
 var spring_speed_bonus = 0.0
-var survival_time = 5
+var survival_time = 90.0
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D

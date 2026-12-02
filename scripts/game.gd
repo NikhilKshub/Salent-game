@@ -26,6 +26,7 @@ var spring_noise = 35
 @onready var monster = $monster
 @onready var debug_label = $ui/debug_label
 @onready var spring_player = $spring_player
+@onready var game_over = $game_over
 
 func add_platform(x, y):
 	var platform_to_add = platform_scene
@@ -88,7 +89,7 @@ func _ready():
 	player.landed.connect(play_spring)
 	
 func on_caught():
-	get_tree().call_deferred("reload_current_scene")
+	game_over.call_deferred("play")
 	
 func add_noise():
 	if player.on_spring:

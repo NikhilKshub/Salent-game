@@ -10,6 +10,10 @@
 [ext_resource type="AudioStream" uid="uid://cnmu6yt8qibet" path="res://assets/sound/backgroundmusic.mp3" id="8_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://fgrh343tykxr" path="res://scenes/platform.tscn" id="8_gee14"]
 [ext_resource type="AudioStream" uid="uid://bn3sa5shkef3l" path="res://assets/sound/boing-spring.mp3" id="10_vtaks"]
+[ext_resource type="Script" uid="uid://boflppkkg8knm" path="res://scripts/game_over.gd" id="11_kvuet"]
+[ext_resource type="Texture2D" uid="uid://j31s513kvs5w" path="res://assets/art/monsterclosed.png" id="12_trtic"]
+[ext_resource type="AudioStream" uid="uid://bt2per2hf8ua0" path="res://assets/sound/music_hum.wav" id="13_ir15t"]
+[ext_resource type="PackedScene" uid="uid://cobu3gbfx7wd1" path="res://scenes/title_button.tscn" id="14_trtic"]
 
 [node name="game" type="Node2D" unique_id=382396379]
 script = ExtResource("1_lnu2h")
@@ -79,3 +83,44 @@ color = Color(0.05490196, 0.047058824, 0.1254902, 1)
 [node name="spring_player" type="AudioStreamPlayer" parent="." unique_id=409724463]
 stream = ExtResource("10_vtaks")
 volume_db = 4.0
+
+[node name="game_over" type="CanvasLayer" parent="." unique_id=1469795007]
+process_mode = 3
+layer = 10
+visible = false
+script = ExtResource("11_kvuet")
+
+[node name="shade" type="ColorRect" parent="game_over" unique_id=566500352]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.019607844, 0.019607844, 0.047058824, 0)
+
+[node name="face" type="Sprite2D" parent="game_over" unique_id=1870162207]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(400, 360)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("12_trtic")
+
+[node name="drone" type="AudioStreamPlayer" parent="game_over" unique_id=1635927760]
+stream = ExtResource("13_ir15t")
+volume_db = -3.0
+pitch_scale = 0.5
+bus = &"music"
+
+[node name="restart_button" parent="game_over" unique_id=1906787449 instance=ExtResource("14_trtic")]
+visible = false
+custom_minimum_size = Vector2(420, 210)
+offset_left = 800.0
+offset_top = 240.0
+offset_right = 1149.0
+offset_bottom = 340.0
+pivot_offset = Vector2(210, 50)
+text = "Bounce Back"
+
+[node name="menu_button" parent="game_over" unique_id=1694838776 instance=ExtResource("14_trtic")]
+visible = false
+offset_left = 800.0
+offset_top = 380.0
+offset_right = 1100.0
+offset_bottom = 480.0
+text = "Menu"

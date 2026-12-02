@@ -21,14 +21,13 @@ var max_lead = 700
 var spring_noise = 35
 var spring_jump_count = 0
 var spring_speed_bonus = 0.0
-var survival_time = 90.0
+var survival_time =5
 var game_finished = false
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D
 @onready var player = $player
 @onready var monster = $monster
-@onready var debug_label = $ui/debug_label
 @onready var spring_player = $spring_player
 @onready var game_over = $game_over
 @onready var growl_player = $growl_player
@@ -37,6 +36,7 @@ var game_finished = false
 @onready var survival_timer = $ui/survival_timer
 @onready var game_win = $game_win
 @onready var win_menu_button = $game_win/menu_button
+@onready var play_again_button = $game_win/play_again_button
 
 func add_platform(x, y):
 	var platform_to_add = platform_scene
@@ -81,8 +81,7 @@ func _process(delta):
 	while top_y > camera.position.y - 600:
 		make_platform()
 	if Input.is_action_just_pressed("restart"):
-		get_tree().reload_current_scene()
-	debug_label.text = "noise: " + str(int(noise)) + " speed: " + str(int(monster.speed)) + " gap: " + str(int(monster.position.y - player.position.y))
+		Scenes.restart()
 	
 func play_note():
 	var height = 680 - player.position.y
@@ -116,8 +115,9 @@ func _ready():
 	monster.caught.connect(on_caught)
 	player.landed.connect(play_spring)
 	player.landed.connect(play_monster_cue)
-	survival_timer.text = "90"
-	win_menu_button.pressed.connect(go_to_menu)
+	survival_timer.text = str(int(ceil(survival_time)))
+	win_menu_button.pressed.connect(Scenes.go_to_menu)
+	play_again_button.pressed.connect(Scenes.restart)
 	
 func on_caught():
 	game_over.call_deferred("play")
@@ -144,7 +144,3 @@ func finish_run():
 	game_finished = true
 	game_win.visible = true
 	get_tree().paused = true
-	
-func go_to_menu():
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/title.tscn")

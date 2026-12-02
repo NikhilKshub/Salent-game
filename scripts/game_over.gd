@@ -11,8 +11,8 @@ var grin_face = preload("res://assets/art/monsternew.png")
 
 
 func _ready():
-	restart_button.pressed.connect(restart)
-	menu_button.pressed.connect(go_to_menu)
+	restart_button.pressed.connect(Scenes.restart)
+	menu_button.pressed.connect(Scenes.go_to_menu)
 
 
 func play():
@@ -35,15 +35,7 @@ func play():
 	await get_tree().create_timer(0.3, true).timeout
 	restart_button.visible = true
 	menu_button.visible = true
-
-func restart():
-	get_tree().paused = false
-	get_tree().reload_current_scene()
-	
-func go_to_menu():
-	get_tree().paused = false
-	get_tree().change_scene_to_file("res://scenes/title.tscn")
 	
 func _process(_delta):
 	if visible and Input.is_action_just_pressed("restart"):
-		restart()
+		Scenes.restart()

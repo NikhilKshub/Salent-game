@@ -25,11 +25,7 @@ func click_sound():
 	click_player.play()
 
 func start_game():
-	get_tree().create_timer(0.25).timeout.connect(go_to_game)
-
-func go_to_game():
-	get_tree().change_scene_to_file("res://scenes/game.tscn")
-	
+	get_tree().create_timer(0.25).timeout.connect(Scenes.go_to_game)
 
 func toggle_sound():
 	AudioServer.set_bus_mute(0, not AudioServer.is_bus_mute(0))

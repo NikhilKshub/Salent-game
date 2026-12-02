@@ -19,7 +19,7 @@ offset_bottom = 1158.0
 color = Color(0.23137255, 0.16470589, 0.3529412, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=291046283]
-position = Vector2(640, 520)
+position = Vector2(636, 577)
 shape = SubResource("RectangleShape2D_srsb4")
 
 [node name="wave" type="Sprite2D" parent="." unique_id=541910387]

@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://p4oeu406xx6p"]
 
 [ext_resource type="Script" uid="uid://buo5heyncx3da" path="res://scripts/title.gd" id="1_b3w7a"]
-[ext_resource type="Texture2D" uid="uid://bvqjw1b01qudn" path="res://icon.svg" id="1_wosw1"]
 [ext_resource type="Texture2D" uid="uid://cltc8um8kjsu8" path="res://assets/light_soft.tres" id="2_p6dhs"]
+[ext_resource type="Texture2D" uid="uid://ntfehw1xkmua" path="res://assets/art/idle.png" id="2_yql1r"]
 [ext_resource type="FontFile" uid="uid://xv1e22ucvjna" path="res://assets/fonts/londrina_solid_black.ttf" id="3_p6dhs"]
 [ext_resource type="PackedScene" uid="uid://cobu3gbfx7wd1" path="res://scenes/title_button.tscn" id="4_pyl7j"]
+[ext_resource type="Texture2D" uid="uid://dhlivxpef3gwq" path="res://assets/art/salent_logo.png" id="5_yql1r"]
 [ext_resource type="AudioStream" uid="uid://c5j1axtootgsp" path="res://assets/sound/button_click.mp3" id="6_4rr2b"]
 
 [node name="title" type="Node2D" unique_id=1056796055]
@@ -20,46 +21,15 @@ offset_bottom = 720.0
 color = Color(0.5411765, 0.5254902, 0.6901961, 1)
 
 [node name="hedgehog" type="Sprite2D" parent="." unique_id=2010835133]
-position = Vector2(640, 380)
-texture = ExtResource("1_wosw1")
+position = Vector2(641.00006, 373.00003)
+scale = Vector2(0.6545455, 0.63214284)
+texture = ExtResource("2_yql1r")
 
 [node name="lantern" type="PointLight2D" parent="hedgehog" unique_id=1602701666]
+position = Vector2(-1.4285715, 21.747574)
 color = Color(1, 0.81960785, 0.4, 1)
 texture = ExtResource("2_p6dhs")
 texture_scale = 0.8
-
-[node name="title_label" type="Label" parent="." unique_id=597888794]
-offset_right = 1280.0
-offset_bottom = 160.0
-theme_override_colors/font_color = Color(0.84705883, 0.83137256, 0.9411765, 1)
-theme_override_fonts/font = ExtResource("3_p6dhs")
-theme_override_font_sizes/font_size = 150
-text = "CAVE GAME"
-horizontal_alignment = 1
-
-[node name="subtitle" type="Label" parent="." unique_id=324110809]
-offset_top = 200.0
-offset_right = 1280.0
-offset_bottom = 270.0
-theme_override_colors/font_color = Color(0.84705883, 0.83137256, 0.9411765, 1)
-theme_override_fonts/font = ExtResource("3_p6dhs")
-theme_override_font_sizes/font_size = 56
-text = "Bounce Back"
-horizontal_alignment = 1
-
-[node name="play_button" parent="." unique_id=1906787449 instance=ExtResource("4_pyl7j")]
-offset_left = 490.0
-offset_top = 520.0
-offset_right = 790.0
-offset_bottom = 620.0
-text = "Play"
-
-[node name="mute_button" parent="." unique_id=1323845371 instance=ExtResource("4_pyl7j")]
-offset_left = 490.0
-offset_top = 620.0
-offset_right = 790.0
-offset_bottom = 720.0
-text = "Sound: on"
 
 [node name="cursor_light" type="PointLight2D" parent="." unique_id=600837898]
 color = Color(0.80169934, 0.6755618, 0.8777701, 1)
@@ -70,3 +40,38 @@ texture_scale = 0.85
 [node name="click_player" type="AudioStreamPlayer" parent="." unique_id=2035027138]
 stream = ExtResource("6_4rr2b")
 volume_db = 3.0
+
+[node name="title_ui" type="CanvasLayer" parent="." unique_id=1443453251]
+
+[node name="title_logo" type="Sprite2D" parent="title_ui" unique_id=1406022492]
+modulate = Color(0.7750915, 0.7756014, 0.93320453, 1)
+position = Vector2(663.00006, 108.00001)
+scale = Vector2(0.6243735, 0.55655724)
+texture = ExtResource("5_yql1r")
+
+[node name="mute_button" parent="title_ui" unique_id=1323845371 instance=ExtResource("4_pyl7j")]
+offset_left = 490.0
+offset_top = 620.0
+offset_right = 790.0
+offset_bottom = 720.0
+text = "Sound: on"
+
+[node name="play_button" parent="title_ui" unique_id=1906787449 instance=ExtResource("4_pyl7j")]
+offset_left = 490.0
+offset_top = 520.0
+offset_right = 790.0
+offset_bottom = 620.0
+text = "Play"
+
+[node name="subtitle" type="Label" parent="title_ui" unique_id=324110809]
+offset_left = 12.0
+offset_top = 205.0
+offset_right = 1282.0
+offset_bottom = 268.0
+theme_override_colors/font_color = Color(0.9529412, 0.92156863, 0.8666667, 1)
+theme_override_colors/font_outline_color = Color(0.14509805, 0.105882354, 0.22745098, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_p6dhs")
+theme_override_font_sizes/font_size = 32
+text = "The dark is listening"
+horizontal_alignment = 1

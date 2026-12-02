@@ -14,6 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://j31s513kvs5w" path="res://assets/art/monsterclosed.png" id="12_trtic"]
 [ext_resource type="AudioStream" uid="uid://bt2per2hf8ua0" path="res://assets/sound/music_hum.wav" id="13_ir15t"]
 [ext_resource type="PackedScene" uid="uid://cobu3gbfx7wd1" path="res://scenes/title_button.tscn" id="14_trtic"]
+[ext_resource type="AudioStream" uid="uid://cgm6r1lggww3j" path="res://assets/sound/1stgrowl.mp3" id="15_ca42v"]
+[ext_resource type="AudioStream" uid="uid://d4fe4lwg1xojx" path="res://assets/sound/roar.mp3" id="16_rysoc"]
 
 [node name="game" type="Node2D" unique_id=382396379]
 script = ExtResource("1_lnu2h")
@@ -54,7 +56,7 @@ region_rect = Rect2(0, 0, 1280, 720)
 
 [node name="note_player" type="AudioStreamPlayer" parent="." unique_id=2108419754]
 stream = ExtResource("4_lbhrr")
-volume_db = -4.0
+volume_db = -10.0
 max_polyphony = 4
 bus = &"notes"
 
@@ -63,7 +65,7 @@ position = Vector2(0, 800)
 
 [node name="music_player" type="AudioStreamPlayer" parent="." unique_id=71704533]
 stream = ExtResource("8_0tnpc")
-volume_db = 0.7
+volume_db = -12.0
 autoplay = true
 bus = &"music"
 
@@ -82,7 +84,7 @@ color = Color(0.05490196, 0.047058824, 0.1254902, 1)
 
 [node name="spring_player" type="AudioStreamPlayer" parent="." unique_id=409724463]
 stream = ExtResource("10_vtaks")
-volume_db = 4.0
+volume_db = 1.0
 
 [node name="game_over" type="CanvasLayer" parent="." unique_id=1469795007]
 process_mode = 3
@@ -124,3 +126,10 @@ offset_top = 380.0
 offset_right = 1100.0
 offset_bottom = 480.0
 text = "Menu"
+
+[node name="growl_player" type="AudioStreamPlayer" parent="." unique_id=1123816712]
+stream = ExtResource("15_ca42v")
+
+[node name="roar_player" type="AudioStreamPlayer" parent="." unique_id=997694055]
+stream = ExtResource("16_rysoc")
+volume_db = -5.0

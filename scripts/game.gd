@@ -14,11 +14,13 @@ var scale_steps = [0, 2, 4, 7, 9]
 var noise = 0
 var noise_gain = 6
 var noise_fade = 5
-var base_speed = 50
+var base_speed = 56
 var speed_factor = 1.0
-var height_speed = 0.004
+var height_speed = 0.0045
 var max_lead = 700
 var spring_noise = 35
+var spring_jump_count = 0
+var spring_speed_bonus = 0.0
 
 @onready var note_player = $note_player
 @onready var camera = $Camera2D
@@ -27,6 +29,8 @@ var spring_noise = 35
 @onready var debug_label = $ui/debug_label
 @onready var spring_player = $spring_player
 @onready var game_over = $game_over
+@onready var growl_player = $growl_player
+@onready var roar_player = $roar_player
 
 func add_platform(x, y):
 	var platform_to_add = platform_scene
@@ -60,7 +64,7 @@ func make_ring():
 	
 func _process(delta):
 	noise = max(noise - noise_fade * delta, 0)
-	monster.speed = base_speed + (680 - camera.best_y) * height_speed + noise * speed_factor
+	monster.speed = base_speed + (680 - camera.best_y) * height_speed + noise * speed_factor + spring_speed_bonus
 	monster.position.y = min(monster.position.y, camera.best_y + max_lead)
 	while top_y > camera.position.y - 600:
 		make_platform()
@@ -81,12 +85,24 @@ func play_spring():
 	if player.on_spring:
 		spring_player.play()
 
+func play_monster_cue():
+	if not player.on_spring:
+		return
+	spring_jump_count += 1
+	if spring_jump_count == 1:
+		growl_player.play()
+		spring_speed_bonus += 2
+	elif spring_jump_count == 5:
+		roar_player.play()
+		spring_speed_bonus += 6
+
 func _ready():
 	player.landed.connect(make_ring)
 	player.landed.connect(play_note)
 	player.landed.connect(add_noise)
 	monster.caught.connect(on_caught)
 	player.landed.connect(play_spring)
+	player.landed.connect(play_monster_cue)
 	
 func on_caught():
 	game_over.call_deferred("play")

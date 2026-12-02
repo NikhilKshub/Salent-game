@@ -1,8 +1,8 @@
 extends Node2D
 
 @onready var cursor_light = $cursor_light
-@onready var play_button = $play_button
-@onready var mute_button = $mute_button
+@onready var play_button = $title_ui/play_button
+@onready var mute_button = $title_ui/mute_button
 @onready var click_player = $click_player
 
 func _ready():

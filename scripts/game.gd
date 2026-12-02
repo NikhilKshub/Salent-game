@@ -117,7 +117,7 @@ func _ready():
 	player.landed.connect(play_spring)
 	player.landed.connect(play_monster_cue)
 	survival_timer.text = "90"
-	win_menu_button.pressed.connect(game_over.go_to_menu)
+	win_menu_button.pressed.connect(go_to_menu)
 	
 func on_caught():
 	game_over.call_deferred("play")
@@ -144,3 +144,7 @@ func finish_run():
 	game_finished = true
 	game_win.visible = true
 	get_tree().paused = true
+	
+func go_to_menu():
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/title.tscn")

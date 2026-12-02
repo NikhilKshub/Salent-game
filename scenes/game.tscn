@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://uqw2qq6m5cn5" path="res://assets/art/bg_walls.png" id="5_vtaks"]
 [ext_resource type="AudioStream" uid="uid://cnmu6yt8qibet" path="res://assets/sound/backgroundmusic.mp3" id="8_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://fgrh343tykxr" path="res://scenes/platform.tscn" id="8_gee14"]
-[ext_resource type="AudioStream" path="res://assets/sound/boing_spring.mp3" id="10_vtaks"]
+[ext_resource type="AudioStream" uid="uid://bn3sa5shkef3l" path="res://assets/sound/boing-spring.mp3" id="10_vtaks"]
 
 [node name="game" type="Node2D" unique_id=382396379]
 script = ExtResource("1_lnu2h")

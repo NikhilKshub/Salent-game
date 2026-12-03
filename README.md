@@ -1,36 +1,37 @@
 # SALENT
 ### The dark is listening.
-A 2D survival platformer where bouncing is your only way up, and something in the darkness is determined to keep you from getting there.
-Meet Sally, an original character inspired by a hedgehog, trapped inside a mysterious cave. Jump across floating platforms, use springs to launch yourself higher, and stay ahead of the monster.
+Salent is a 2D survival platformer where you have to keep bouncing to make your way out of a cave. But there's something down there that doesn't want you to escape.
+You play as Sally, a small hedgehog-like character stuck inside a dark cave. Jump between platforms, use springs to reach higher places, and try not to get caught by whatever is following you.
 
 ## About the Game
-Salent is a short 2D survival platformer where you keep bouncing between platforms while a monster slowly catches up with you. Your goal is simple: keep climbing and survive for 90 seconds.
+Salent is a short survival platformer built around one simple idea: keep climbing while a monster chases you from below.
+There are platforms to jump on, springs that send you flying higher, and a monster that gets closer the longer you take. Your job is to survive for 90 seconds. Sounds simple enough, until you actually play it.
 
 ## Play the Game
-Play Salent directly in your browser:
-**[Play SALENT on itch.io](https://nikhilkshub.itch.io/salent)**
+You can play Salent directly in your browser:
+[**Play SALENT on itch.io**](https://nikhilkshub.itch.io/salent)
 
 ## Features
-- **Platforms:** New platforms appear as you climb, including regular platforms and springs.
-- **Monster:** Something is chasing you. Keep moving before it catches up.
-- **Sounds:** Background music, spring sounds and creepy monster effects.
-- **90-second challenge:** Survive until the timer runs out to win.
+- **Platforms:** Jump between regular platforms and springs as you make your way up.
+- **Monster:** A monster is chasing you from below. Don't let it catch up.
+- **Sound:** Background music, jumping and spring sounds, and monster effects.
+- **90-second challenge:** Stay alive until the timer runs out to win.
 
 ## How to Play
-1. Move left and right to navigate the cave. (A / Left Arrow and D / Right Arrow)
-2. Bounce on platforms to climb higher.
-3. Look out for spring platforms that launch you much higher.
-4. Survive until the countdown reaches zero.
-5. Press R to restart
+1. Use A / Left Arrow to move left and D / Right Arrow to move right.
+2. Jump on platforms to keep climbing.
+3. Look out for springs. They can launch you much higher.
+4. Keep moving and survive until the timer reaches zero.
+5. Press R to restart the game.
 
-##  Built With
-- **Godot Engine** – Game engine.
-- **Photopea and Krita** – Creating, editing and preparing game artwork.
-- **BeepBox** – Composing original music and sound effects.
-- **Canva and Adobe Express** – Designing the game logo, cover, thumbnail artwork.
+## Built With
+- **Godot Engine** – Game development.
+- **Photopea and Krita** – Creating and editing artwork.
+- **BeepBox** – Making original music and sound effects.
+- **Canva and Adobe Express** – Designing the logo, cover and thumbnail.
 
 ## Art, Audio & Credits
-All artwork and visual assets in Salent are hand-drawn original creations.
+All the artwork and visual assets in Salent were drawn and created by me.
 
 | Asset | Creator | Source / Licence |
 |---|---|---|
@@ -39,7 +40,7 @@ All artwork and visual assets in Salent are hand-drawn original creations.
 | Cave backgrounds | Nikhil Kunwar | Original, hand-drawn |
 | Monster artwork | Nikhil Kunwar | Original, hand-drawn |
 | Platform jump sound | Nikhil Kunwar | Created using BeepBox |
-| Game-over drone (music_hum)|	Nikhil Kunwar| BeepBox |
+| Game-over drone (music_hum) | Nikhil Kunwar | BeepBox |
 | Spring boing | Freesound_Community | Pixabay |
 | Monster growl | Freesound_Community | Pixabay |
 | Monster roar | Dragon-Studio | Pixabay |
@@ -48,9 +49,10 @@ All artwork and visual assets in Salent are hand-drawn original creations.
 | Londrina Solid Black Font | - | Google Fonts |
 
 ## AI Assistance
-No AI-generated artwork, music or sound effects were used in Salent. I created the artwork myself using Photopea, Adobe Express and Krita. The music and some sound effects were made using BeepBox, while other sound effects were downloaded from Pixabay (see credits above).
-I did use AI assistants while developing the game:
-- Claude: Helped me understand Godot concepts, guided through the Godot interface and helped me debug and review my scripts.
-- ChatGPT: Helped with parts of the code,such as platform placement, player and monster interactions, gameplay mechanics.
-- Google Gemini: brainstorming about the monster design and game-over ideas.
-The final design decisions and implementation were mine. I wrote and connected most of the code myself in Godot and created the original artwork and some sound effects.
+I didn't use AI to generate any of the artwork, music or sound effects in Salent. The character, platforms, backgrounds and monster were all drawn by me. I also made some of the sound effects using BeepBox, while the remaining sounds were downloaded from Pixabay (listed in the credits above).
+I did use a few AI tools during development:
+- **Claude:** Helped me understand Godot, get familiar with its interface, and debug and review my scripts.
+- **ChatGPT:** Helped with parts of the code, including platform placement, player and monster interactions, and some gameplay mechanics.
+- **Google Gemini:** Used for brainstorming ideas for the monster design and game-over screen.
+
+AI tools were helpful during development, but the final design choices and implementation were mine. I wrote and connected most of the game's code in Godot and created all the original artwork myself.
